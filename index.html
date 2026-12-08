@@ -160,7 +160,7 @@ header.top .wrap>*{animation:paneIn .7s var(--e) both}header.top p{animation-del
 
 <div class="tl"><div class="wrap">
 <div class="tl-top"><div id="where" aria-live="polite"></div>
-<div class="tl-actions"><button class="ib" id="datesbtn">Therapie</button><button class="ib hide-s" onclick="window.print()">Drucken</button></div></div>
+</div>
 <div class="bar" id="bar" role="tablist" aria-label="Phasen"></div>
 <p class="pnote" id="pnote"></p>
 </div></div>
@@ -572,12 +572,12 @@ function sectionize(){['p-essen','p-sport','p-check','p-med','p-fragen','p-buch'
  if(k.tagName==='H3'){var d=document.createElement('details');d.className='sec';var s=document.createElement('summary');s.textContent=k.textContent;pane.insertBefore(d,k);pane.removeChild(k);d.appendChild(s);var b=document.createElement('div');b.className='secb';d.appendChild(b);cur=b;var cl=k.textContent==='Übliche Mittel und Dosen'||k.textContent==='Ausführlich aus dem Notebook';d.open=!cl&&(first||window.innerWidth>900||['Meine Medikamente aktuell','Neuer Eintrag','Verlauf','Einträge','Termine'].indexOf(k.textContent)>-1);first=false}
  else if(k.classList.contains('alarm')||k.tagName==='DETAILS'&&k.classList.contains('sec')){cur=null}
  else if(cur){cur.appendChild(k)}})})}
-$('datesbtn').onclick=function(){goTab('med')};
+
 
 function mdOk(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return true}catch(e){return false}}
 function medNow(){var L=ls('meds')||[];var by={};L.forEach(function(r,i){var k=(r.n||'').trim().toLowerCase();if(!k)return;if(!by[k]||r.d>by[k].d||(r.d===by[k].d&&i>by[k].i))by[k]={r:r,i:i,d:r.d}});return Object.keys(by).map(function(k){return by[k].r}).filter(function(r){return r.a!=='Stopp'})}
 function drawMed(){var L=ls('meds')||[];
- var now=medNow();$('med-now').innerHTML=now.length?now.map(function(r){return '<div class="card"><h4>'+esc(r.n)+'</h4><p><b>'+esc(r.dose||'Dosis offen')+'</b>'+(r.time?' · '+esc(r.time):'')+'</p><p class="small mut">'+esc(r.a)+' am '+fd(r.d)+(r.note?'<br>'+esc(r.note):'')+'</p></div>'}).join(''):'<p class="mut small">Noch nichts eingetragen. Trag unten dein erstes Medikament ein.</p>';
+ var now=medNow();$('med-now').innerHTML=now.length?now.map(function(r){return '<div class="card"><h4>'+esc(r.n)+'</h4><p><b>'+esc(r.dose||'Dosis offen')+'</b>'+(r.time?' · '+esc(r.time):'')+'</p><p class="small mut">'+esc(r.a)+' am '+fd(r.d)+(r.note?'<br>'+esc(r.note):'')+'</p></div>'}).join(''):'<p class="mut small">Noch nichts eingetragen. Trag unten dein erstes Medikament ein, oder lade eine Sicherung: <button class="btn ghost" type="button" onclick="document.getElementById(\'bk-load\').click()">Sicherung laden</button></p>';
  var S=L.map(function(r,i){return {r:r,i:i}}).sort(function(a,b){return a.r.d<b.r.d?1:a.r.d>b.r.d?-1:b.i-a.i});
  $('m-table').querySelector('tbody').innerHTML=S.map(function(o){var r=o.r;return '<tr><td>'+fd(r.d)+'</td><td>'+esc(r.n)+'</td><td>'+esc(r.dose)+'</td><td>'+esc(r.a)+'</td><td>'+esc(r.time)+'</td><td>'+esc(r.note)+'</td><td><button class="x" data-mi="'+o.i+'" aria-label="Eintrag entfernen" title="Entfernen">&times;</button></td></tr>'}).join('')||'<tr><td colspan="7" class="mut">Noch keine Einträge.</td></tr>';
  labelTables($('m-table'));drawMedDay()}
