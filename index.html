@@ -74,12 +74,12 @@ details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::af
 .btn{min-height:48px}
 nav.tabs{background:var(--bg)}nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem}
 @media(max-width:820px){
- body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ body{padding-bottom:24px}.tl{position:static}
  header.top{padding:20px 0 12px}header.top h1{font-size:2.25rem}header.top p{font-size:1rem;margin:.4rem 0 0}
- nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid var(--border);border-bottom:0;margin:0;padding:0 0 env(safe-area-inset-bottom);overflow:visible}
+ nav.tabs{position:static;border-bottom:1px solid var(--border);border-top:0;margin:0;padding:0;overflow:visible;background:var(--bg)}.wrap:has(>nav.tabs){position:sticky;top:0;z-index:40;background:var(--bg)}
  .wrap:has(>nav.tabs){padding:0}
- nav.tabs button{flex:1 1 0;min-width:0;padding:.55rem .1rem .45rem;border-bottom:0;border-top:2px solid transparent;font-size:.66rem;min-height:56px}
- nav.tabs button[aria-selected=true]{border-top-color:var(--text);border-bottom-color:transparent}
+ nav.tabs button{flex:1 1 0;min-width:0;padding:.55rem .1rem .45rem;border-top:0;border-bottom:2px solid transparent;font-size:.66rem;min-height:56px}
+ nav.tabs button[aria-selected=true]{border-bottom-color:var(--text);border-top-color:transparent}
  nav.tabs .lg{display:none}nav.tabs .sh{display:inline}
  nav.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%}nav.tabs button{min-width:0;overflow:hidden}nav.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .seg .lg{display:none}.seg .sh{display:inline}.seg{min-height:40px;font-size:.8rem}.seg b{font-size:.8rem}
@@ -137,7 +137,7 @@ header.top .wrap>*{animation:paneIn .7s var(--e) both}header.top p{animation-del
 
 @media(max-width:820px){
  header.top{padding:12px 0 8px}header.top h1{font-size:1.75rem}header.top p{display:none}
- .tl{position:sticky;top:0}
+ .tl{position:static}
  #m-table tr,#d-table tr{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 12px;position:relative;padding-right:44px}
  #m-table td,#d-table td{padding:.15rem 0!important;border:0!important;margin:0!important;font-weight:400!important;font-size:.95rem!important}
  #m-table td:nth-child(1),#d-table td:nth-child(1){grid-column:1/-1;font-weight:600!important;font-size:.9rem!important;color:var(--text-secondary)}
@@ -369,8 +369,8 @@ details.sub{border:1px solid var(--border);border-radius:var(--r);margin:8px 0;b
 <p class="small mut">Atme bei der Anstrengung aus und halte nicht die Luft an. Das hält den Blutdruck ruhig und macht dich stärker.</p>
 <h3>Welche Sportarten passen</h3>
 <div class="two">
-<div class="card yes"><h4>Gut</h4><ul><li>Zügig gehen, Nordic Walking, Wandern</li><li>Rad fahren, draußen oder auf dem Heimtrainer</li><li>Krafttraining mit Hanteln, Band und Körpergewicht</li><li>Locker laufen auf weichem Boden, ab Phase 2 mit dem Team abgestimmt</li><li>Yoga, Mobility, Gymnastik</li><li>Schwimmen ab Phase 3, nach Rücksprache wegen der Keime im Becken</li></ul></div>
-<div class="card no"><h4>Lieber anders</h4><ul><li>Statt Sprüngen und harten Stößen: Rad, Gehen, Kraft, solange das Cortison hoch ist (schont die Knochen)</li><li>Statt volle Studios und Gruppenkurse: draußen oder zu Hause, solange die weißen Blutkörperchen niedrig sind</li><li>Statt Kontaktsport oder Wettkampf: Sportarten mit sicherem Stand, Wettkampf ab Phase 4 mit dem Team</li><li>Bei Fieber oder Infekt: Pause, du holst es nach</li><li>Statt maximaler Gewichte: kontrolliert und ausatmend, Maximalkraft später</li></ul></div>
+<div class="card yes"><h4>Gut</h4><ul><li>Zügig gehen, Nordic Walking, Wandern</li><li>Rad fahren, draußen oder auf dem Heimtrainer</li><li>Krafttraining mit Hanteln, Band und Körpergewicht</li><li>Locker laufen auf weichem Boden, ab Phase 2 mit dem Team abgestimmt</li><li>Yoga, Mobility, Gymnastik</li><li>Schwimmen, wenn die Blutwerte stabil sind. Frag dein Team vorher, das ist meist ab Phase 3 der Fall</li></ul></div>
+<div class="card no"><h4>Lieber anders</h4><ul><li>Statt Sprüngen und harten Stößen: Rad, Gehen, Kraft, solange das Cortison hoch ist (schont die Knochen)</li><li>Statt volle Studios und Gruppenkurse: draußen oder zu Hause, solange die weißen Blutkörperchen niedrig sind</li><li>Statt öffentlicher Schwimmbäder und Thermen: bewegen an Land, solange die Abwehr niedrig ist. Im Beckenwasser können Keime wie Cryptosporidien sein</li><li>Statt Kontaktsport oder Wettkampf: Sportarten mit sicherem Stand, Wettkampf ab Phase 4 mit dem Team</li><li>Bei Fieber oder Infekt: Pause, du holst es nach</li><li>Statt maximaler Gewichte: kontrolliert und ausatmend, Maximalkraft später</li></ul></div>
 </div>
 <div class="alarm"><h3>Pause und melden</h3><p>Atemnot, die in 2 Minuten Pause nicht besser wird. Brustschmerz oder Druck. Schwindel, Herzrasen, Sehstörung. Blut im Auswurf. Fieber ab 38,0 °C am selben Tag. Bei Hämoglobin unter 8 g/dl (80 g/l) nur kurze Alltagsbewegung.</p></div>
 <h3>Ausführlich aus dem Notebook, für diese Phase</h3>
@@ -677,8 +677,8 @@ function drawMed(){var L=ls('meds')||[];
  labelTables($('m-table'));drawMedDay()}
 function prog(){function c(box,out){var t=document.querySelectorAll(box+' .chk').length,d=document.querySelectorAll(box+' input:checked').length;$(out).textContent=t?d+' von '+t+' erledigt':''}c('#medday','dp-med-n');c('#daylist','dp-rou-n')}
 function drawMedDay(){var now=medNow().filter(function(r){return r.a!=='Gabe'&&(!r.freq||/täglich/.test(r.freq))});var key='medday_'+new Date().toISOString().slice(0,10);var st=ls(key)||{};
- $('medday-h').style.display=now.length?'block':'none';
- $('medday').innerHTML=now.map(function(r){var k=r.n.toLowerCase();var d=st[k];return '<label class="chk'+(d?' dn':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(d?' checked':'')+'><span><b>'+esc(r.n)+'</b> '+esc(r.dose||'')+(r.time?' · '+esc(r.time):'')+'</span></label>'}).join('');
+ $('medday-h').style.display='block';
+ $('medday').innerHTML=!now.length?'<p class="small mut">Noch keine Medikamente eingetragen. Trag sie unter Medikamente ein oder lade unter Checkup, Datensicherung deine Sicherung.</p>':now.map(function(r){var k=r.n.toLowerCase();var d=st[k];return '<label class="chk'+(d?' dn':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(d?' checked':'')+'><span><b>'+esc(r.n)+'</b> '+esc(r.dose||'')+(r.time?' · '+esc(r.time):'')+'</span></label>'}).join('');
  $('medday').onchange=function(e){var s=ls(key)||{};s[e.target.dataset.k]=e.target.checked;ls(key,s);var row=e.target.closest('.chk');row.classList.toggle('dn',e.target.checked);row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse');prog()};prog()}
 $('m-save').onclick=function(){var r={d:$('m-date').value,n:$('m-name').value.trim(),dose:$('m-dose').value.trim(),a:$('m-kind').value,time:$('m-time').value.trim(),freq:$('m-freq').value,note:$('m-note').value.trim()};
  if(!r.d||!r.n){$('m-msg').textContent='Datum und Medikament fehlen.';return}
