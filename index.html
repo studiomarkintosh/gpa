@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" class="theme-light">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alltag mit GPA</title>
 <meta name="description" content="Persönlicher Alltagsbegleiter nach Therapiephase: Ernährung, Sport, Checkups, Fragen und Tagebuch.">
 <style>
@@ -443,7 +443,7 @@ details.sub{border:1px solid var(--border);border-radius:var(--r);margin:8px 0;b
 <p class="small mut">Das ist, was optimal wäre (<span class="tag">Ableitung</span>). Die Leitlinien nennen keinen Heimrhythmus, in der Klinik zählt der Laborurin.</p>
 <h3>Datensicherung</h3>
 <p class="small mut">Alles liegt nur in diesem Browser, auch deine Therapie und Medikamente. Sichere es als Datei, bevor du das Gerät wechselst oder den Browser aufräumst.</p>
-<div class="actions"><button class="btn" id="bk-save" type="button">Alles sichern (Datei)</button><label class="btn ghost" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Sicherung laden<input type="file" id="bk-load" accept="application/json" hidden></label></div>
+<div class="actions"><button class="btn" id="bk-save" type="button">Alles sichern (Datei)</button><button class="btn ghost" id="bk-seed" type="button">Startdaten laden</button><label class="btn ghost" style="display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Sicherung laden<input type="file" id="bk-load" accept="application/json" hidden></label></div>
 <p class="small mut" id="bk-msg" role="status"></p>
 <h3>Ausführlich aus dem Notebook, für diese Phase</h3>
 <div id="faq-check"></div>
@@ -648,7 +648,7 @@ function thFromOld(x){var w=x.w||'',k='Sonstiges',m=[];if(/rituximab|cyclophosph
 function thMig(){var T=ls('termine');if(T&&T.length){var H=ls('ther')||[];T.forEach(function(x){if(!H.some(function(y){return y.d===x.d&&y.w===x.w}))H.push(thFromOld(x))});ls('ther',H);ls('termine',[])}}
 function thRtxInit(){var rx=ls('rtx');if(!rx||rx<today())return;var H=ls('ther')||[];if(!H.some(function(t){return isRtx(t)&&t.d===rx})){H.push({id:'rtx-plan',d:rx,k:'Infusion',w:'Rituximab',meds:[{n:'Rituximab',dose:''}]});ls('ther',H)}}
 function thNextRtx(){var t0=today();return (ls('ther')||[]).filter(function(t){return t.d>=t0&&isRtx(t)}).sort(function(a,b){return a.d<b.d?-1:1})[0]}
-function thSync(){var H=ls('ther')||[],M=ls('meds')||[],t0=today(),ch=false;H.forEach(function(t){if(t.d<=t0&&!t.ms){(t.meds||[]).forEach(function(m){if(m.n){M.push({d:t.d,n:m.n,dose:m.dose||'',a:'Gabe',time:'',note:'Therapie '+fd(t.d),tid:t.id});ch=true}});t.ms=1}});if(ch)ls('meds',M);ls('ther',H);var up=thNextRtx();if(up&&ls('rtx')!==up.d){ls('rtx',up.d);$('rtx').value=up.d}}
+function thSync(){var H=ls('ther')||[],M=ls('meds')||[],t0=today(),ch=false;H=H.filter(function(t){return !(t.id==='rtx-plan'&&H.some(function(o){return o!==t&&isRtx(o)&&o.d===t.d}))});H.forEach(function(t){if(t.d<=t0&&!t.ms){(t.meds||[]).forEach(function(m){if(m.n){M.push({d:t.d,n:m.n,dose:m.dose||'',a:'Gabe',time:'',note:'Therapie '+fd(t.d),tid:t.id});ch=true}});t.ms=1}});if(ch)ls('meds',M);ls('ther',H);var up=thNextRtx();if(up&&ls('rtx')!==up.d){ls('rtx',up.d);$('rtx').value=up.d}}
 function setRtxFromEck(rx){var old=ls('rtx'),H=ls('ther')||[],w='Rituximab';H=H.filter(function(t){if(isRtx(t)&&t.d===old&&t.d>=today()){if(t.w)w=t.w;return false}return true});if(rx&&rx>=today())H.push({id:'rtx-plan',d:rx,k:'Infusion',w:w,meds:[{n:'Rituximab',dose:''}]});ls('ther',H);ls('rtx',rx||null)}
 function dtxt(d){var n=Math.round((new Date(d)-new Date(today()))/864e5);return n===0?'heute':n===1?'morgen':n>1?'in '+n+' Tagen':'vor '+(-n)+' Tagen'}
 function medTxt(t){var m=(t.meds||[]).filter(function(x){return x.n});return m.length?m.map(function(x){return esc(x.n)+(x.dose?' '+esc(x.dose):'')}).join(', '):''}
@@ -691,7 +691,7 @@ function drawMed(){var L=ls('meds')||[];
 function prog(){function c(box,out){var t=document.querySelectorAll(box+' .chk').length,d=document.querySelectorAll(box+' input:checked').length;$(out).textContent=t?d+' von '+t+' erledigt':''}c('#medday','dp-med-n');c('#daylist','dp-rou-n')}
 function drawMedDay(){var now=medNow().filter(function(r){return r.a!=='Gabe'&&(!r.freq||/täglich/.test(r.freq))});var key='medday_'+new Date().toISOString().slice(0,10);var st=ls(key)||{};
  $('medday-h').style.display='block';
- $('medday').innerHTML=!now.length?'<p class="small mut">Noch keine Medikamente eingetragen. Trag sie unter Medikamente ein oder lade unter Checkup, Datensicherung deine Sicherung.</p>':now.map(function(r){var k=r.n.toLowerCase();var d=st[k];return '<label class="chk'+(d?' dn':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(d?' checked':'')+'><span><b>'+esc(r.n)+'</b> '+esc(r.dose||'')+(r.time?' · '+esc(r.time):'')+'</span></label>'}).join('');
+ $('medday').innerHTML=!now.length?'<p class="small mut">Noch keine Medikamente eingetragen. Trag sie unter Medikamente ein oder lade unter Checkup, Datensicherung die Startdaten.</p>':now.map(function(r){var k=r.n.toLowerCase();var d=st[k];return '<label class="chk'+(d?' dn':'')+'"><input type="checkbox" data-k="'+esc(k)+'"'+(d?' checked':'')+'><span><b>'+esc(r.n)+'</b> '+esc(r.dose||'')+(r.time?' · '+esc(r.time):'')+'</span></label>'}).join('');
  $('medday').onchange=function(e){var s=ls(key)||{};s[e.target.dataset.k]=e.target.checked;ls(key,s);var row=e.target.closest('.chk');row.classList.toggle('dn',e.target.checked);row.classList.remove('pulse');void row.offsetWidth;row.classList.add('pulse');prog()};prog()}
 $('m-save').onclick=function(){var r={d:$('m-date').value,n:$('m-name').value.trim(),dose:$('m-dose').value.trim(),a:$('m-kind').value,time:$('m-time').value.trim(),freq:$('m-freq').value,note:$('m-note').value.trim()};
  if(!r.d||!r.n){$('m-msg').textContent='Datum und Medikament fehlen.';return}
@@ -715,7 +715,7 @@ function init(){var t=ls('theme');if(t)document.documentElement.className='theme
 function goTab(k){[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.setAttribute('aria-selected',x.dataset.t===k)});[].forEach.call(document.querySelectorAll('section.pane'),function(s){s.classList.toggle('on',s.id==='p-'+k)});window.scrollTo({top:0});try{history.replaceState(null,'','#'+k)}catch(e){}}
 $('tabs').onclick=function(e){var b=e.target.closest('button');if(b)goTab(b.dataset.t)};
 $('fq').oninput=drawFaq;$('fqf').onsubmit=function(e){e.preventDefault();drawFaq();$('fq').blur();var f=document.getElementById('faq-all');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});return false};
-$('bk-save').onclick=backupAll;$('bk-load').onchange=function(){if(this.files[0])restoreAll(this.files[0])};
+$('bk-save').onclick=backupAll;$('bk-seed').onclick=function(){if(!window.SEED){$('bk-msg').textContent='Für diese Adresse gibt es keine Startdaten.';return}try{localStorage.removeItem('seed_'+SEED.id)}catch(e){}location.reload()};$('bk-load').onchange=function(){if(this.files[0])restoreAll(this.files[0])};
 init();sectionize();labelTables();if(!mdOk()){var w=document.createElement('div');w.className='alarm';w.setAttribute('role','alert');w.innerHTML='<h3>Speichern blockiert</h3><p>Dein Browser erlaubt kein Speichern (privater Modus?). Einträge gehen beim Schließen verloren. Nutze ein normales Fenster.</p>';document.querySelector('main').prepend(w)}
 if(location.hash&&/^#(heute|essen|sport|check|ther|med|fragen)$/.test(location.hash))goTab(location.hash.slice(1));
 </script>
